@@ -153,7 +153,8 @@ def plot_analysis(filepath, full_signal, sustain, bfr_db, fft, freqs, onset_samp
         x_axis="time", y_axis="hz",
         ax=ax2, cmap="magma"
     )
-    ax2.set_ylim(0, 8000)
+    ax2.set_yscale("log")
+    ax2.set_ylim(10, 10000)
     ax2.axvline(t_onset, color="#e9c46a", linewidth=1.5, linestyle=":", label="Onset")
     ax2.axvline(t_start, color="#f4a261", linewidth=1.2, linestyle="--", label="Sustain window")
     ax2.axvline(t_end,   color="#f4a261", linewidth=1.2, linestyle="--")
@@ -189,7 +190,8 @@ def plot_analysis(filepath, full_signal, sustain, bfr_db, fft, freqs, onset_samp
     ax3.set_title("Power spectrum — sustain window")
     ax3.legend(fontsize=7.5)
     ax3.grid(True, alpha=0.25)
-    ax3.set_xlim(0, 10000)
+    ax3.set_xscale("log")
+    ax3.set_xlim(10, 10000)
 
     # ── Panel 4: BFR result
     ax4 = fig.add_subplot(gs[1, 1])
